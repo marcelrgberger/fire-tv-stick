@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name" translatable="false">TV Home</string>
+    <string name="home_service_description">Opens TV Home when the Fire TV home screen appears. No access to screen content or keystrokes.</string>
+    <style name="WelcomeTheme" parent="android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>

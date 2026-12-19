@@ -1,0 +1,8 @@
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/home_service_description"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:packageNames="com.amazon.tv.launcher"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:canRetrieveWindowContent="false"
+    android:canRequestFilterKeyEvents="false"
+    android:notificationTimeout="0" />
