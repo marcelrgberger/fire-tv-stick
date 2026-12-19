@@ -4,6 +4,22 @@
 
 The "hack" is a sideloaded app. Fire OS, the Amazon launcher and all streaming apps stay installed. You can try the interface before enabling either of the optional system integrations.
 
+## Screenshots
+
+[![TV Home showing the app shelf over the included mountain landscape](docs/previews/home.png)](docs/previews/home.png)
+
+| Full-screen artwork | Glass side menu |
+| --- | --- |
+| [![Neutral artwork with the controls hidden](docs/previews/artwork.png)](docs/previews/artwork.png) | [![Side panel with eight remote actions](docs/previews/controls.png)](docs/previews/controls.png) |
+| **New movies** | **New TV shows** |
+| [![Two rows of movie covers](docs/previews/movies.png)](docs/previews/movies.png) | [![Two rows of series covers](docs/previews/shows.png)](docs/previews/shows.png) |
+
+Find the same movie on different services in [the search example](docs/FEATURES.md#search-continue-watching-and-recent-apps).
+
+These are full HD captures of TV Home 1.3.3 on Fire OS 7 with the included wallpaper. Open a picture for the full-size view. App icons, the clock and provider listings vary by device and region. Cover art is loaded at runtime. The screenshots are examples of the interface.
+
+**[Explore every feature and remote shortcut](docs/FEATURES.md)** · [Use your own picture](#use-your-own-artwork) · [Mirror the screen](docs/FIRE-TV-SETUP.md#3-mirror-the-tv-over-wi-fi-with-scrcpy)
+
 ## Follow the build
 
 | I want to… | Start here |
