@@ -18,3 +18,4 @@ local.properties
 *.zip
 *.tar.gz
 .env.*
+/src/debug/res/drawable/welcome.*

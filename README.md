@@ -4,6 +4,19 @@
 
 The "hack" is a sideloaded app. Fire OS, the Amazon launcher and all streaming apps stay installed. You can try the interface before enabling either of the optional system integrations.
 
+## Follow the build
+
+| I want to… | Start here |
+| --- | --- |
+| Recreate every feature from scratch | [Copy the complete build prompt](docs/BUILD-PROMPT.md) |
+| Understand the code step by step | [Walk through the implementation and diagrams](docs/HOW-IT-WORKS.md) |
+| Use my own wallpaper | [Add a private background](#use-your-own-artwork) |
+| Prepare the stick | [Enable Developer Options and connect over Wi-Fi](docs/FIRE-TV-SETUP.md#1-enable-developer-options-on-the-tv) |
+| Show the TV on my computer | [Mirror or record the interface with scrcpy](docs/FIRE-TV-SETUP.md#3-mirror-the-tv-over-wi-fi-with-scrcpy) |
+| Set up automatic startup | [Copy the device setup prompt](docs/FIRE-TV-SETUP.md#5-copy-this-device-setup-prompt) |
+
+To use the existing code, download the source or clone this repository. Open its root folder, choose your own picture and follow the device guide. The two prompts are independent. You can skip the build prompt entirely when using this checkout.
+
 ## What you can do
 
 | From | Remote | Result |
@@ -71,17 +84,25 @@ To quiet the stock launcher, open **Settings → Preferences → Featured Conten
 
 ## Use your own artwork
 
-The checked-in [landscape](src/main/res/drawable/welcome.xml) is an Android vector. For a local customization, place a landscape image in the ignored resource directory and rebuild. A 1920 × 1080 PNG works well. The same image appears on launch, during the optional Home transition and in the screensaver.
+Choose one local PNG, JPEG or WebP. A 1920 × 1080 landscape with important subjects away from the bottom and right edges works well. The debug build uses your image in place of the checked-in [landscape](src/main/res/drawable/welcome.xml). The app shows it on launch, during the optional Home transition and in the screensaver.
+
+1. Keep the original file outside the repository. Open the project root and create the local resource directory.
+2. Confirm that Git ignores the target path before copying anything. The command should print the ignored file path. Stop if it does not.
+3. Replace the example source path below. For JPEG or WebP, use `welcome.jpg` or `welcome.webp` instead of `welcome.png` in both commands. Use the actual image format. Keep exactly one local file named `welcome` in the directory.
 
 ```sh
-mkdir -p src/main/res/drawable-nodpi
-cp /path/to/your/landscape.png src/main/res/drawable-nodpi/welcome.png
-git check-ignore src/main/res/drawable-nodpi/welcome.png
-./gradlew assembleDebug
-adb -s "$ANDROID_SERIAL" install -r build/outputs/apk/debug/FireTvHome-debug.apk
+mkdir -p src/debug/res/drawable
+git check-ignore src/debug/res/drawable/welcome.png
 ```
 
-Keep the local image out of version control. The compiled APK embeds it, including as the app icon and banner. Move the local PNG out of the resource directory and rebuild to use the included landscape again.
+```sh
+cp -i "/path/to/your/landscape.png" src/debug/res/drawable/welcome.png
+./gradlew assembleDebug
+```
+
+Use the [installation commands](#build-and-install) after authorizing the TV. To change the picture, replace the local copy, rebuild and reinstall with the same signing key. To restore the stock illustration, move the local override out of the project and rebuild. If you previously used `src/main/res/drawable-nodpi/welcome.png`, move it out before using the debug override.
+
+**Keep the personal APK private.** It embeds your image, including as the app icon and banner. Git ignores the local override and build output. Sharing an APK or a recording can still reveal the picture.
 
 ## Optional Home button
 
